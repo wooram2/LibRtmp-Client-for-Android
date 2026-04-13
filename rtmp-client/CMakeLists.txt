@@ -23,13 +23,8 @@ include_directories(
         third_party/openssl/include
 )
 
-find_library( # Sets the name of the path variable.
-              log-lib
-
-              # Specifies the name of the NDK library that
-              # you want CMake to locate.
-              log )
-
+find_library(log-lib log)
+find_library(zlib-lib z)
 
 # Import prebuilt OpenSSL static libraries
 add_library(ssl STATIC IMPORTED)
@@ -50,4 +45,6 @@ target_link_libraries(
         crypto
         "-Wl,-z,max-page-size=16384"
         ${log-lib}
+        ${zlib-lib}
+        m
 )
