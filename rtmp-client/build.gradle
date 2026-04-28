@@ -87,67 +87,48 @@ version = libraryVersion
 Properties properties = new Properties()
 properties.load(project.rootProject.file('local.properties').newDataInputStream())
 
-afterEvaluate {
-    publishing {
-        publications {
-            // Creates a Maven publication called "release".
-            release(MavenPublication) {
-
-                groupId = publishedGroupId
-                artifactId = artifact
-                version = libraryVersion
-
-                artifact bundleReleaseAar
-                artifact androidSourcesJar
-                pom {
-                    name = libraryName
-                    description = libraryDescription
-                    url = siteUrl
-
-                    licenses {
-                        license {
-                            name = licenseName
-                            url = licenseUrl
-                        }
-                    }
-                    developers {
-                        developer {
-                            id = developerId
-                            name = developerName
-                            email = developerEmail
-                        }
-                    }
-
-                    scm {
-                        connection = gitUrl
-                        developerConnection = gitUrl
-                        url = siteUrl
-                    }
-                }
-            }
-
-        }
-//        repositories {
-//            maven {
-//                credentials {
-//                    username properties.getProperty("maven.user")
-//                    password properties.getProperty("maven.password")
-//                }
+//afterEvaluate {
+//    publishing {
+//        publications {
+//            // Creates a Maven publication called "release".
+//            release(MavenPublication) {
 //
-//                def releasesRepoUrl = 'https://oss.sonatype.org/service/local/repositories/releases/content'
-//                def snapshotsRepoUrl = 'https://oss.sonatype.org/content/repositories/snapshots'
-//                url = version.endsWith('SNAPSHOT') ? snapshotsRepoUrl : releasesRepoUrl
+//                groupId = publishedGroupId
+//                artifactId = artifact
+//                version = libraryVersion
+//
+//                artifact bundleReleaseAar
+//                artifact androidSourcesJar
+//                pom {
+//                    name = libraryName
+//                    description = libraryDescription
+//                    url = siteUrl
+//
+//                    licenses {
+//                        license {
+//                            name = licenseName
+//                            url = licenseUrl
+//                        }
+//                    }
+//                    developers {
+//                        developer {
+//                            id = developerId
+//                            name = developerName
+//                            email = developerEmail
+//                        }
+//                    }
+//
+//                    scm {
+//                        connection = gitUrl
+//                        developerConnection = gitUrl
+//                        url = siteUrl
+//                    }
+//                }
 //            }
+//
 //        }
-    }
-
-//    signing {
-//        sign publishing.publications.release
 //    }
-}
-
-//How to upload
-//./gradlew clean build publish
+//}
 
 
 
