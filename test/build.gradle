@@ -2,6 +2,7 @@ apply plugin: 'com.android.application'
 
 
 android {
+    namespace 'io.antmedia.rtmp_client.test'
     compileSdkVersion  21
 
     defaultConfig.with {
