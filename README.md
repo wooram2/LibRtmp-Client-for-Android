@@ -70,8 +70,9 @@ dependencies {
 ```
 
 - That's all. You can use RtmpClient class
-
-
+```sh
+./gradlew :rtmp-client:assembleDebug -Dorg.gradle.java.home=/Users/nhn/Library/Java/JavaVirtualMachines/corretto-11.0.23/Contents/Home
+```
 <br/>
 
 [Ant Media](http://antmedia.io)
